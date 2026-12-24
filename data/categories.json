@@ -1,0 +1,61 @@
+{
+ "source": {
+  "file": "move-stdlib/sources/error.move",
+  "repo": "aptos-labs/aptos-core",
+  "ref": "main"
+ },
+ "categories": {
+  "1": {
+   "name": "INVALID_ARGUMENT",
+   "line": 25
+  },
+  "2": {
+   "name": "OUT_OF_RANGE",
+   "line": 28
+  },
+  "3": {
+   "name": "INVALID_STATE",
+   "line": 31
+  },
+  "4": {
+   "name": "UNAUTHENTICATED",
+   "line": 34
+  },
+  "5": {
+   "name": "PERMISSION_DENIED",
+   "line": 37
+  },
+  "6": {
+   "name": "NOT_FOUND",
+   "line": 40
+  },
+  "7": {
+   "name": "ABORTED",
+   "line": 43
+  },
+  "8": {
+   "name": "ALREADY_EXISTS",
+   "line": 46
+  },
+  "9": {
+   "name": "RESOURCE_EXHAUSTED",
+   "line": 49
+  },
+  "10": {
+   "name": "CANCELLED",
+   "line": 52
+  },
+  "11": {
+   "name": "INTERNAL",
+   "line": 55
+  },
+  "12": {
+   "name": "NOT_IMPLEMENTED",
+   "line": 58
+  },
+  "13": {
+   "name": "UNAVAILABLE",
+   "line": 61
+  }
+ }
+}
