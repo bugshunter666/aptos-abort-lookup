@@ -1,0 +1,524 @@
+{
+ "source": {
+  "repo": "aptos-labs/aptos-core",
+  "ref": "main",
+  "framework": "aptos-move/framework"
+ },
+ "modules": {
+  "0x1::aptos_account": {
+   "source": "aptos_account.move",
+   "errors": {
+    "1": {
+     "name": "EACCOUNT_NOT_FOUND",
+     "doc": "Account does not exist.",
+     "line": 21
+    },
+    "2": {
+     "name": "EACCOUNT_NOT_REGISTERED_FOR_APT",
+     "doc": "Account is not registered to receive APT.",
+     "line": 23
+    },
+    "3": {
+     "name": "EACCOUNT_DOES_NOT_ACCEPT_DIRECT_COIN_TRANSFERS",
+     "doc": "Account opted out of receiving coins that they did not register to receive.",
+     "line": 25
+    },
+    "4": {
+     "name": "EACCOUNT_DOES_NOT_ACCEPT_DIRECT_TOKEN_TRANSFERS",
+     "doc": "Account opted out of directly receiving NFT tokens.",
+     "line": 27
+    },
+    "5": {
+     "name": "EMISMATCHING_RECIPIENTS_AND_AMOUNTS_LENGTH",
+     "doc": "The lengths of the recipients and amounts lists don't match.",
+     "line": 29
+    }
+   }
+  },
+  "0x1::aptos_coin": {
+   "source": "aptos_coin.move",
+   "errors": {
+    "1": {
+     "name": "ENO_CAPABILITIES",
+     "doc": "Account does not have mint capability",
+     "line": 16
+    },
+    "2": {
+     "name": "EALREADY_DELEGATED",
+     "doc": "Mint capability has already been delegated to this specified address",
+     "line": 18
+    },
+    "3": {
+     "name": "EDELEGATION_NOT_FOUND",
+     "doc": "Cannot find delegation of mint capability to this account",
+     "line": 20
+    }
+   }
+  },
+  "0x1::coin": {
+   "source": "coin.move",
+   "errors": {
+    "1": {
+     "name": "ECOIN_INFO_ADDRESS_MISMATCH",
+     "doc": "Address of account which is used to initialize a coin `CoinType` doesn't match the deployer of module",
+     "line": 38
+    },
+    "2": {
+     "name": "ECOIN_INFO_ALREADY_PUBLISHED",
+     "doc": "`CoinType` is already initialized as a coin",
+     "line": 41
+    },
+    "3": {
+     "name": "ECOIN_INFO_NOT_PUBLISHED",
+     "doc": "`CoinType` hasn't been initialized as a coin",
+     "line": 44
+    },
+    "4": {
+     "name": "ECOIN_STORE_ALREADY_PUBLISHED",
+     "doc": "Deprecated. Account already has `CoinStore` registered for `CoinType`",
+     "line": 47
+    },
+    "5": {
+     "name": "ECOIN_STORE_NOT_PUBLISHED",
+     "doc": "Account hasn't registered `CoinStore` for `CoinType`",
+     "line": 50
+    },
+    "6": {
+     "name": "EINSUFFICIENT_BALANCE",
+     "doc": "Not enough coins to complete transaction",
+     "line": 53
+    },
+    "7": {
+     "name": "EDESTRUCTION_OF_NONZERO_TOKEN",
+     "doc": "Cannot destroy non-zero coins",
+     "line": 56
+    },
+    "10": {
+     "name": "EFROZEN",
+     "doc": "CoinStore is frozen. Coins cannot be deposited or withdrawn",
+     "line": 59
+    },
+    "11": {
+     "name": "ECOIN_SUPPLY_UPGRADE_NOT_SUPPORTED",
+     "doc": "Cannot upgrade the total supply of coins to different implementation.",
+     "line": 62
+    },
+    "12": {
+     "name": "ECOIN_NAME_TOO_LONG",
+     "doc": "Name of the coin is too long",
+     "line": 65
+    },
+    "13": {
+     "name": "ECOIN_SYMBOL_TOO_LONG",
+     "doc": "Symbol of the coin is too long",
+     "line": 68
+    },
+    "14": {
+     "name": "EAGGREGATABLE_COIN_VALUE_TOO_LARGE",
+     "doc": "The value of aggregatable coin used for transaction fees redistribution does not fit in u64.",
+     "line": 71
+    },
+    "15": {
+     "name": "EPAIRED_COIN",
+     "doc": "Error regarding paired coin type of the fungible asset metadata.",
+     "line": 74
+    },
+    "16": {
+     "name": "EPAIRED_FUNGIBLE_ASSET",
+     "doc": "Error regarding paired fungible asset metadata of a coin type.",
+     "line": 77
+    },
+    "17": {
+     "name": "ECOIN_TYPE_MISMATCH",
+     "doc": "The coin type from the map does not match the calling function type argument.",
+     "line": 80
+    },
+    "18": {
+     "name": "ECOIN_TO_FUNGIBLE_ASSET_FEATURE_NOT_ENABLED",
+     "doc": "The feature of migration from coin to fungible asset is not enabled.",
+     "line": 83
+    },
+    "19": {
+     "name": "EPAIRED_FUNGIBLE_ASSET_REFS_NOT_FOUND",
+     "doc": "PairedFungibleAssetRefs resource does not exist.",
+     "line": 86
+    },
+    "20": {
+     "name": "EMINT_REF_RECEIPT_MISMATCH",
+     "doc": "The MintRefReceipt does not match the MintRef to be returned.",
+     "line": 89
+    },
+    "21": {
+     "name": "EMINT_REF_NOT_FOUND",
+     "doc": "The MintRef does not exist.",
+     "line": 92
+    },
+    "22": {
+     "name": "ETRANSFER_REF_RECEIPT_MISMATCH",
+     "doc": "The TransferRefReceipt does not match the TransferRef to be returned.",
+     "line": 95
+    },
+    "23": {
+     "name": "ETRANSFER_REF_NOT_FOUND",
+     "doc": "The TransferRef does not exist.",
+     "line": 98
+    },
+    "24": {
+     "name": "EBURN_REF_RECEIPT_MISMATCH",
+     "doc": "The BurnRefReceipt does not match the BurnRef to be returned.",
+     "line": 101
+    },
+    "25": {
+     "name": "EBURN_REF_NOT_FOUND",
+     "doc": "The BurnRef does not exist.",
+     "line": 104
+    },
+    "26": {
+     "name": "EMIGRATION_FRAMEWORK_NOT_ENABLED",
+     "doc": "The migration process from coin to fungible asset is not enabled yet.",
+     "line": 107
+    },
+    "27": {
+     "name": "ECOIN_CONVERSION_MAP_NOT_FOUND",
+     "doc": "The coin converison map is not created yet.",
+     "line": 110
+    },
+    "28": {
+     "name": "EAPT_PAIRING_IS_NOT_ENABLED",
+     "doc": "APT pairing is not eanbled yet.",
+     "line": 113
+    },
+    "29": {
+     "name": "ECOIN_DECIMALS_TOO_LARGE",
+     "doc": "The decimals of the coin is too large.",
+     "line": 116
+    }
+   }
+  },
+  "0x1::fungible_asset": {
+   "source": "fungible_asset.move",
+   "errors": {
+    "1": {
+     "name": "EAMOUNT_CANNOT_BE_ZERO",
+     "doc": "Amount cannot be zero.",
+     "line": 24
+    },
+    "2": {
+     "name": "ETRANSFER_REF_AND_FUNGIBLE_ASSET_MISMATCH",
+     "doc": "The transfer ref and the fungible asset do not match.",
+     "line": 26
+    },
+    "3": {
+     "name": "ESTORE_IS_FROZEN",
+     "doc": "Store is disabled from sending and receiving this fungible asset.",
+     "line": 28
+    },
+    "4": {
+     "name": "EINSUFFICIENT_BALANCE",
+     "doc": "Insufficient balance to withdraw or transfer.",
+     "line": 30
+    },
+    "5": {
+     "name": "EMAX_SUPPLY_EXCEEDED",
+     "doc": "The fungible asset's supply has exceeded maximum.",
+     "line": 32
+    },
+    "6": {
+     "name": "EFUNGIBLE_ASSET_MISMATCH",
+     "doc": "Fungible asset do not match when merging.",
+     "line": 34
+    },
+    "7": {
+     "name": "EMINT_REF_AND_STORE_MISMATCH",
+     "doc": "The mint ref and the store do not match.",
+     "line": 36
+    },
+    "8": {
+     "name": "ENOT_STORE_OWNER",
+     "doc": "Account is not the store's owner.",
+     "line": 38
+    },
+    "9": {
+     "name": "ETRANSFER_REF_AND_STORE_MISMATCH",
+     "doc": "Transfer ref and store do not match.",
+     "line": 40
+    },
+    "10": {
+     "name": "EBURN_REF_AND_STORE_MISMATCH",
+     "doc": "Burn ref and store do not match.",
+     "line": 42
+    },
+    "11": {
+     "name": "EFUNGIBLE_ASSET_AND_STORE_MISMATCH",
+     "doc": "Fungible asset and store do not match.",
+     "line": 44
+    },
+    "12": {
+     "name": "EAMOUNT_IS_NOT_ZERO",
+     "doc": "Cannot destroy non-empty fungible assets.",
+     "line": 46
+    },
+    "13": {
+     "name": "EBURN_REF_AND_FUNGIBLE_ASSET_MISMATCH",
+     "doc": "Burn ref and fungible asset do not match.",
+     "line": 48
+    },
+    "14": {
+     "name": "EBALANCE_IS_NOT_ZERO",
+     "doc": "Cannot destroy fungible stores with a non-zero balance.",
+     "line": 50
+    },
+    "15": {
+     "name": "ENAME_TOO_LONG",
+     "doc": "Name of the fungible asset metadata is too long",
+     "line": 52
+    },
+    "16": {
+     "name": "ESYMBOL_TOO_LONG",
+     "doc": "Symbol of the fungible asset metadata is too long",
+     "line": 54
+    },
+    "17": {
+     "name": "EDECIMALS_TOO_LARGE",
+     "doc": "Decimals is over the maximum of 32",
+     "line": 56
+    },
+    "18": {
+     "name": "EOBJECT_IS_DELETABLE",
+     "doc": "Fungibility is only available for non-deletable objects.",
+     "line": 58
+    },
+    "19": {
+     "name": "EURI_TOO_LONG",
+     "doc": "URI for the icon of the fungible asset metadata is too long",
+     "line": 60
+    },
+    "20": {
+     "name": "ESUPPLY_UNDERFLOW",
+     "doc": "The fungible asset's supply will be negative which should be impossible.",
+     "line": 62
+    },
+    "21": {
+     "name": "ESUPPLY_NOT_FOUND",
+     "doc": "Supply resource is not found for a metadata object.",
+     "line": 64
+    },
+    "22": {
+     "name": "ECONCURRENT_SUPPLY_NOT_ENABLED",
+     "doc": "Flag for Concurrent Supply not enabled",
+     "line": 66
+    },
+    "23": {
+     "name": "EFUNGIBLE_STORE_EXISTENCE",
+     "doc": "Flag for the existence of fungible store.",
+     "line": 68
+    },
+    "24": {
+     "name": "ENOT_METADATA_OWNER",
+     "doc": "Account is not the owner of metadata object.",
+     "line": 70
+    },
+    "25": {
+     "name": "EWITHDRAW_FUNCTION_SIGNATURE_MISMATCH",
+     "doc": "Provided withdraw function type doesn't meet the signature requirement.",
+     "line": 72
+    },
+    "26": {
+     "name": "EDEPOSIT_FUNCTION_SIGNATURE_MISMATCH",
+     "doc": "Provided deposit function type doesn't meet the signature requirement.",
+     "line": 74
+    },
+    "27": {
+     "name": "EDERIVED_BALANCE_FUNCTION_SIGNATURE_MISMATCH",
+     "doc": "Provided derived_balance function type doesn't meet the signature requirement.",
+     "line": 76
+    },
+    "28": {
+     "name": "EINVALID_DISPATCHABLE_OPERATIONS",
+     "doc": "Invalid withdraw/deposit on dispatchable token. The specified token has a dispatchable function hook. Need to invoke dispatchable_fungible_asset::withdraw/deposit to perform transfer.",
+     "line": 79
+    },
+    "29": {
+     "name": "EALREADY_REGISTERED",
+     "doc": "Trying to re-register dispatch hook on a fungible asset.",
+     "line": 81
+    },
+    "30": {
+     "name": "EFUNGIBLE_METADATA_EXISTENCE",
+     "doc": "Fungible metadata does not exist on this account.",
+     "line": 83
+    },
+    "31": {
+     "name": "EAPT_NOT_DISPATCHABLE",
+     "doc": "Cannot register dispatch hook for APT.",
+     "line": 85
+    },
+    "32": {
+     "name": "ECONCURRENT_BALANCE_NOT_ENABLED",
+     "doc": "Flag for Concurrent Supply not enabled",
+     "line": 87
+    },
+    "33": {
+     "name": "EDERIVED_SUPPLY_FUNCTION_SIGNATURE_MISMATCH",
+     "doc": "Provided derived_supply function type doesn't meet the signature requirement.",
+     "line": 89
+    },
+    "34": {
+     "name": "ERAW_BALANCE_REF_AND_FUNGIBLE_ASSET_MISMATCH",
+     "doc": "The balance ref and the fungible asset do not match.",
+     "line": 91
+    },
+    "35": {
+     "name": "ERAW_SUPPLY_REF_AND_FUNGIBLE_ASSET_MISMATCH",
+     "doc": "The supply ref and the fungible asset do not match.",
+     "line": 93
+    },
+    "37": {
+     "name": "EPERMISSIONED_SIGNER_REMOVED",
+     "doc": "The permissioned signer feature has been removed.",
+     "line": 96
+    }
+   }
+  },
+  "0x1::object": {
+   "source": "object.move",
+   "errors": {
+    "1": {
+     "name": "EOBJECT_EXISTS",
+     "doc": "An object already exists at this address",
+     "line": 34
+    },
+    "2": {
+     "name": "EOBJECT_DOES_NOT_EXIST",
+     "doc": "An object does not exist at this address",
+     "line": 36
+    },
+    "3": {
+     "name": "ENO_UNGATED_TRANSFERS",
+     "doc": "The object does not have ungated transfers enabled",
+     "line": 38
+    },
+    "4": {
+     "name": "ENOT_OBJECT_OWNER",
+     "doc": "The caller does not have ownership permissions",
+     "line": 40
+    },
+    "5": {
+     "name": "ECANNOT_DELETE",
+     "doc": "The object does not allow for deletion",
+     "line": 42
+    },
+    "6": {
+     "name": "EMAXIMUM_NESTING",
+     "doc": "Exceeds maximum nesting for an object transfer.",
+     "line": 44
+    },
+    "7": {
+     "name": "ERESOURCE_DOES_NOT_EXIST",
+     "doc": "The resource is not stored at the specified address.",
+     "line": 46
+    },
+    "8": {
+     "name": "EOBJECT_NOT_BURNT",
+     "doc": "Cannot reclaim objects that weren't burnt.",
+     "line": 48
+    },
+    "9": {
+     "name": "EOBJECT_NOT_TRANSFERRABLE",
+     "doc": "Object is untransferable any operations that might result in a transfer are disallowed.",
+     "line": 50
+    },
+    "10": {
+     "name": "EOBJECT_ALREADY_BURNT",
+     "doc": "Cannot burn an object that is already burnt.",
+     "line": 52
+    },
+    "11": {
+     "name": "ENOT_A_RESOURCE_TYPE",
+     "doc": "Returned by `exists_at` when its type argument is not a resource (struct) type with the `key` ability.",
+     "line": 55
+    },
+    "12": {
+     "name": "EPERMISSIONED_SIGNER_REMOVED",
+     "doc": "The permissioned signer feature has been removed.",
+     "line": 57
+    },
+    "256": {
+     "name": "EHERO_DOES_NOT_EXIST",
+     "doc": "",
+     "line": 781
+    },
+    "257": {
+     "name": "EWEAPON_DOES_NOT_EXIST",
+     "doc": "",
+     "line": 783
+    }
+   }
+  },
+  "0x1::resource_account": {
+   "source": "resource_account.move",
+   "errors": {
+    "1": {
+     "name": "ECONTAINER_NOT_PUBLISHED",
+     "doc": "Container resource not found in account",
+     "line": 73
+    },
+    "2": {
+     "name": "EUNAUTHORIZED_NOT_OWNER",
+     "doc": "The resource account was not created by the specified source account",
+     "line": 75
+    }
+   }
+  },
+  "0x1::staking_contract": {
+   "source": "staking_contract.move",
+   "errors": {
+    "1": {
+     "name": "EINSUFFICIENT_STAKE_AMOUNT",
+     "doc": "Store amount must be at least the min stake required for a stake pool to join the validator set.",
+     "line": 49
+    },
+    "2": {
+     "name": "EINVALID_COMMISSION_PERCENTAGE",
+     "doc": "Commission percentage has to be between 0 and 100.",
+     "line": 51
+    },
+    "3": {
+     "name": "ENO_STAKING_CONTRACT_FOUND_FOR_STAKER",
+     "doc": "Staker has no staking contracts.",
+     "line": 53
+    },
+    "4": {
+     "name": "ENO_STAKING_CONTRACT_FOUND_FOR_OPERATOR",
+     "doc": "No staking contract between the staker and operator found.",
+     "line": 55
+    },
+    "5": {
+     "name": "ECANT_MERGE_STAKING_CONTRACTS",
+     "doc": "Staking contracts can't be merged.",
+     "line": 57
+    },
+    "6": {
+     "name": "ESTAKING_CONTRACT_ALREADY_EXISTS",
+     "doc": "The staking contract already exists and cannot be re-created.",
+     "line": 59
+    },
+    "7": {
+     "name": "EINSUFFICIENT_ACTIVE_STAKE_TO_WITHDRAW",
+     "doc": "Not enough active stake to withdraw. Some stake might still pending and will be active in the next epoch.",
+     "line": 61
+    },
+    "8": {
+     "name": "ENOT_STAKER_OR_OPERATOR_OR_BENEFICIARY",
+     "doc": "Caller must be either the staker, operator, or beneficiary.",
+     "line": 63
+    },
+    "9": {
+     "name": "EOPERATOR_BENEFICIARY_CHANGE_NOT_SUPPORTED",
+     "doc": "Changing beneficiaries for operators is not supported.",
+     "line": 65
+    }
+   }
+  }
+ }
+}
